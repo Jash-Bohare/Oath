@@ -3,6 +3,7 @@ import { loadRuns, windowsOf, type Run, type Strategy } from "./data";
 import { useReplay } from "./useReplay";
 import { FilterBar } from "./components/FilterBar";
 import { ResultSummary } from "./components/ResultSummary";
+import { MainChart } from "./components/MainChart";
 
 export default function App() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -43,6 +44,29 @@ export default function App() {
       />
       <main className="wrap page">
         <ResultSummary run={run} t={t} />
+        <section className="block">
+          <div className="sh">
+            <h2>Vault against the passive benchmark</h2>
+            <p>
+              Each column is one day. <span className="mouse">Hover</span>
+              <span className="touch">Tap</span> the chart for hourly values.
+            </p>
+          </div>
+          <div className="legend">
+            <span><i className="sw" style={{ borderColor: "var(--vault)" }} />Vault</span>
+            <span><i className="sw" style={{ borderColor: "var(--bench)" }} />Passive benchmark</span>
+            <span><i className="hs" />No-fee band</span>
+            <span><i className="dm" style={{ background: "var(--loss)", borderColor: "var(--loss)" }} />Bond paid</span>
+            <span><i className="dm" style={{ background: "var(--gain)", borderColor: "var(--gain)" }} />Fee earned</span>
+            <span><i className="dm" style={{ borderColor: "var(--bench)" }} />Inside band</span>
+          </div>
+          <MainChart run={run} t={t} />
+          <p className="caption">
+            A shows both values in USD, sampled every hour of the replay. B shows the gap between them. The benchmark
+            restarts at the vault's value each day, so the gap starts at zero. At day's end: inside the hatched band
+            nothing happens, below it the bond pays, above it the curator earns a fee.
+          </p>
+        </section>
       </main>
     </>
   );

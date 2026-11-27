@@ -1,0 +1,23 @@
+/* Main chart */
+.legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font: 12.5px var(--mono); color: var(--ink-2); }
+.legend span { display: inline-flex; align-items: center; gap: var(--s2); }
+.sw { width: 24px; border-top: 3px solid; }
+.hs { width: 24px; height: 12px; border: 1px solid var(--ink-3); background: repeating-linear-gradient(135deg, var(--ink-3) 0 1px, transparent 1px 5px); }
+.dm { width: 10px; height: 10px; transform: rotate(45deg); display: inline-block; border: 2px solid; }
+.fig { position: relative; min-height: 300px; }
+.fig svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.fig svg text { font-family: var(--mono); font-size: 12px; fill: var(--ink-2); }
+.fig svg .ptitle { font-size: 11px; letter-spacing: .1em; fill: var(--ink); font-weight: 500; }
+.fig svg .pkey { font-size: 11px; font-weight: 600; fill: var(--paper); }
+.fig svg .ep { font-size: 11px; letter-spacing: .1em; fill: var(--ink-3); }
+.fig svg .out { font-size: 12.5px; font-weight: 600; letter-spacing: .03em; }
+.fig svg.compact text { font-size: 10.5px; }
+.fig svg.compact .out { font-size: 9.5px; letter-spacing: 0; }
+.fig .settle { opacity: 0; }
+.fig .settle.on { opacity: 1; }
+.caption { font: 13.5px/1.5 var(--mono); color: var(--ink-2); max-width: 90ch; }
+.tip { position: absolute; pointer-events: none; background: var(--card); border: 1px solid var(--ink); padding: var(--s2) var(--s3); font: 12px/1.6 var(--mono); display: grid; grid-template-columns: auto auto; column-gap: var(--s4); white-space: nowrap; box-shadow: 3px 3px 0 var(--rule); z-index: 2; }
+.tip span:nth-child(even) { text-align: right; }
+.tip .tt { grid-column: 1 / -1; color: var(--ink-2); border-bottom: 1px solid var(--rule); margin-bottom: var(--s1); }
+.touch { display: none; }
+@media (hover: none) { .touch { display: inline; } .mouse { display: none; } }
