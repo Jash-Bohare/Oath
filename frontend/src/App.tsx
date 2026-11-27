@@ -7,6 +7,7 @@ import { MainChart } from "./components/MainChart";
 import { SettlementTable } from "./components/SettlementTable";
 import { BondMeter } from "./components/BondMeter";
 import { FairnessPanel } from "./components/FairnessPanel";
+import { Hero, HowItWorks, InsideHook, TopBar } from "./components/Overview";
 
 export default function App() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -34,8 +35,26 @@ export default function App() {
     setSel({ window: w, strategy: keep ? sel.strategy : "tight" });
   };
 
+  const { bandBps, perfFeeBps } = run.params;
+  const feePct = perfFeeBps / 100;
+
   return (
     <>
+      <TopBar />
+      <Hero runs={runs} />
+      <main className="wrap page">
+        <HowItWorks bandBps={bandBps} feePct={feePct} />
+        <InsideHook bandBps={bandBps} feePct={feePct} />
+        <section className="block" id="results">
+          <div className="sh">
+            <h2>Results on real data</h2>
+            <p>
+              We replayed real ETH/USDC swaps from Ethereum mainnet through Oath on a fork, with three curator
+              strategies. Pick a window and a curator.
+            </p>
+          </div>
+        </section>
+      </main>
       <FilterBar
         runs={runs}
         windows={windows}
@@ -45,7 +64,7 @@ export default function App() {
         onStrategy={(s) => setSel({ ...sel, strategy: s })}
         onReplay={replay}
       />
-      <main className="wrap page">
+      <main className="wrap page results">
         <ResultSummary run={run} t={t} />
         <section className="block">
           <div className="sh">
@@ -81,6 +100,10 @@ export default function App() {
           <BondMeter run={run} t={t} />
           <FairnessPanel />
         </div>
+        <footer className="foot">
+          <span>Every figure above is read from the replay results in demo/results and the swap files in demo/swaps.</span>
+          <span>PoolManager 0x000000000004444c5dc75cB358380D2e3dE08A90</span>
+        </footer>
       </main>
     </>
   );

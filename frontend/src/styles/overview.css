@@ -1,0 +1,52 @@
+/* Top bar, hero, how it works, inside the hook */
+.nav-wrap { border-bottom: 1px solid var(--ink); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 60px; }
+.logo { font: 600 30px/1 var(--serif); letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.links { display: flex; align-items: center; gap: var(--s5); }
+.links a { font: 500 12px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; padding-block: var(--s2); }
+.links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.links .gh { border: 1px solid var(--ink); padding: var(--s2) var(--s3); color: var(--ink); }
+.links .gh:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s6); align-items: center; padding-block: 56px 40px; }
+.hero-text { display: grid; gap: var(--s4); max-width: 760px; }
+.display { font: 500 64px/1.02 var(--serif); letter-spacing: -.025em; }
+.lead { font-size: 21px; line-height: 1.5; color: var(--ink-2); max-width: 60ch; }
+.cta { display: flex; gap: var(--s3); flex-wrap: wrap; margin-top: var(--s2); }
+.btn { display: inline-flex; align-items: center; height: 46px; padding: 0 var(--s5); border: 1px solid var(--ink); font: 600 13px var(--mono); letter-spacing: .06em; color: var(--ink); text-decoration: none; background: var(--card); }
+.btn:hover { background: var(--paper-2); }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn.primary:hover { background: var(--vault); border-color: var(--vault); }
+.seal { width: 220px; height: 220px; color: var(--vault); display: block; }
+.seal .seal-ring { font-family: var(--mono); font-size: 10px; letter-spacing: 2.4px; fill: currentColor; }
+.seal .seal-o { font-family: var(--serif); font-size: 26px; font-weight: 600; fill: currentColor; }
+.seal .seal-b { font-family: var(--mono); font-size: 7.5px; letter-spacing: 1.6px; fill: currentColor; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); }
+.stats > div { padding: var(--s4); display: grid; gap: var(--s1); align-content: start; }
+.stats > div:first-child { padding-left: 0; }
+.stats > div + div { border-left: 1px solid var(--rule); }
+
+.how { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s6) 48px; align-items: start; }
+.problem { display: grid; gap: var(--s3); font-size: 19px; line-height: 1.5; }
+.problem p + p { color: var(--ink-2); }
+.steps { display: grid; gap: var(--s5); margin: 0; padding: 0; list-style: none; }
+.steps li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.steps .k { width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font: 600 14px var(--mono); }
+.steps b { display: block; font-weight: 600; font-size: 18px; line-height: 1.3; margin-bottom: 2px; }
+.steps span { font-size: 16px; color: var(--ink-2); line-height: 1.45; }
+
+.hook { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+.cb td { font-family: var(--serif); font-size: 16px; line-height: 1.45; vertical-align: top; padding-block: var(--s3); }
+.cb code { font: 500 13px var(--mono); color: var(--vault); }
+.formula { display: grid; gap: var(--s3); border: 1px solid var(--ink); background: var(--card); padding: var(--s4) var(--s5); }
+.formula pre { margin: 0; font: 14px/1.75 var(--mono); white-space: pre-wrap; color: var(--ink); }
+.parts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.parts > div { padding: var(--s3) var(--s4) 0; display: grid; gap: var(--s1); align-content: start; }
+.parts > div:first-child { padding-left: 0; }
+.parts > div + div { border-left: 1px solid var(--rule); }
+.parts b { font: 600 14px var(--mono); }
+.parts span { font-size: 15px; color: var(--ink-2); line-height: 1.45; }
+
+.results { padding-top: var(--s6); }
+.foot { font: 12px var(--mono); color: var(--ink-2); display: flex; justify-content: space-between; gap: var(--s2) var(--s4); flex-wrap: wrap; border-top: 1px solid var(--rule); padding-top: var(--s3); }
+.foot span { overflow-wrap: anywhere; }

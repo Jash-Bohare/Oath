@@ -7,6 +7,7 @@ import "./styles/chart.css";
 import "./styles/ledger.css";
 import "./styles/bond.css";
 import "./styles/fair.css";
+import "./styles/overview.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
