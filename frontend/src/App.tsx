@@ -6,6 +6,7 @@ import { ResultSummary } from "./components/ResultSummary";
 import { MainChart } from "./components/MainChart";
 import { SettlementTable } from "./components/SettlementTable";
 import { BondMeter } from "./components/BondMeter";
+import { FairnessPanel } from "./components/FairnessPanel";
 
 export default function App() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -78,6 +79,7 @@ export default function App() {
         </section>
         <div className="pair">
           <BondMeter run={run} t={t} />
+          <FairnessPanel />
         </div>
       </main>
     </>
