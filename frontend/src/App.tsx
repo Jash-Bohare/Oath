@@ -4,6 +4,7 @@ import { useReplay } from "./useReplay";
 import { FilterBar } from "./components/FilterBar";
 import { ResultSummary } from "./components/ResultSummary";
 import { MainChart } from "./components/MainChart";
+import { SettlementTable } from "./components/SettlementTable";
 
 export default function App() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -66,6 +67,13 @@ export default function App() {
             restarts at the vault's value each day, so the gap starts at zero. At day's end: inside the hatched band
             nothing happens, below it the bond pays, above it the curator earns a fee.
           </p>
+        </section>
+        <section className="block">
+          <div className="sh">
+            <h2>Daily settlements</h2>
+            <p>One row per on-chain settlement: what the curator owed or earned that day, in USD.</p>
+          </div>
+          <SettlementTable run={run} t={t} />
         </section>
       </main>
     </>
