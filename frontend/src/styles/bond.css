@@ -1,0 +1,9 @@
+/* Bond escrow meter and account */
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); align-items: start; }
+.meter { height: 28px; display: flex; border: 1px solid var(--ink); background: var(--card); }
+.meter > div { height: 100%; transition: width .35s ease; }
+.meter .held { background: var(--vault); }
+.meter .out { background: repeating-linear-gradient(135deg, var(--loss) 0 2px, transparent 2px 6px); }
+.acct td.ind { padding-left: var(--s5); }
+.acct tr.sum td { border-top: 1.5px solid var(--ink); font-weight: 600; }
+.acct tr.fin td { border-bottom: 3px double var(--ink); font-weight: 600; }

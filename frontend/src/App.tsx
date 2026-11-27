@@ -5,6 +5,7 @@ import { FilterBar } from "./components/FilterBar";
 import { ResultSummary } from "./components/ResultSummary";
 import { MainChart } from "./components/MainChart";
 import { SettlementTable } from "./components/SettlementTable";
+import { BondMeter } from "./components/BondMeter";
 
 export default function App() {
   const [runs, setRuns] = useState<Run[] | null>(null);
@@ -75,6 +76,9 @@ export default function App() {
           </div>
           <SettlementTable run={run} t={t} />
         </section>
+        <div className="pair">
+          <BondMeter run={run} t={t} />
+        </div>
       </main>
     </>
   );
