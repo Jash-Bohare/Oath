@@ -1,0 +1,74 @@
+/* Video-ready theme: replay motion, 1080p rhythm, tablet and phone layouts, reduced motion. */
+
+/* Replay motion: settlements stamp in, the seal turns while replaying and presses on each settlement. */
+.fig .settle { transform-box: fill-box; transform-origin: center; }
+.fig .settle.on { animation: thunk .5s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes thunk { 0% { opacity: 0; transform: scale(1.6); } 60% { opacity: 1; } 100% { transform: scale(1); } }
+.ledger tr.on .stamp { animation: stamp .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes stamp { 0% { opacity: 0; transform: scale(1.8) rotate(-8deg); } 100% { opacity: 1; transform: none; } }
+.seal .ring { transform-origin: 60px 60px; animation: spin 36s linear infinite; animation-play-state: paused; }
+body.playing .seal .ring { animation-play-state: running; }
+@keyframes spin { to { transform: rotate(360deg); } }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--paper); }
+[id] { scroll-margin-top: 88px; }
+
+/* Tablet */
+@media (max-width: 899px) {
+  .links a:not(.gh) { display: none; }
+  .hero { grid-template-columns: 1fr; padding-block: 40px 32px; }
+  .hero .seal { display: none; }
+  .display { font-size: 46px; }
+  .stats, .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats > div:nth-child(3), .parts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stats > div:nth-child(n + 3), .parts > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+  .parts > div { padding-bottom: var(--s3); }
+  .how, .hook, .pair { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpis > div:nth-child(3) { border-left: 0; }
+  .kpis > div:nth-child(n + 3) { border-top: 1px solid var(--rule); }
+}
+
+/* Phone */
+@media (max-width: 719px) {
+  body { font-size: 16px; }
+  .display { font-size: 36px; }
+  .lead, .problem { font-size: 17px; }
+  .bar-wrap { position: static; }
+  .bar { grid-template-columns: 1fr; row-gap: var(--s3); }
+  .dd-btn { font-size: 13px; padding: 0 12px; }
+  .dd-list li { grid-template-columns: 18px minmax(0, 1fr) auto; font-size: 13px; }
+  .dd-list li .mv { grid-column: 2; grid-row: 2; font-size: 12px; }
+  .result h1 { font-size: 27px; }
+  .verdict { font-size: 17px; }
+  .xl { font-size: 19px; }
+  .kpis > div { padding: var(--s3); }
+  .status { display: grid; gap: 2px; }
+  .status .sep { display: none; }
+  .sh h2 { font-size: 22px; }
+  .sh p { font-size: 15px; }
+  .legend { gap: var(--s2) var(--s4); font-size: 12px; }
+  .cb td { font-size: 15px; }
+  .formula { padding: var(--s3); }
+  .formula pre { font-size: 12.5px; }
+
+  /* Ledger as one card per day */
+  .ledger { min-width: 0; }
+  .ledger colgroup, .ledger thead { display: none; }
+  .ledger, .ledger tbody, .ledger tfoot { display: block; }
+  .ledger tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s4); padding-block: var(--s4); border-bottom: 1px solid var(--rule); }
+  .ledger td { border: 0; padding: 0; text-align: left; display: grid; gap: 2px; }
+  .ledger td[data-k]::before { content: attr(data-k); font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .ledger td.no { display: none; }
+  .ledger td.oc { align-self: start; justify-items: end; }
+  .ledger td[data-k="Vault"], .ledger td[data-k="Benchmark"] { border-top: 1px dashed var(--rule); padding-top: var(--s3); }
+  .ledger tfoot tr { display: flex; justify-content: space-between; gap: var(--s3); padding-block: var(--s2); }
+  .ledger tfoot td { border: 0 !important; padding: 0; }
+  .ledger tfoot td:empty, .ledger tfoot td.bnd { display: none; }
+  .ledger tfoot tr:first-child { border-top: 1.5px solid var(--ink); }
+  .ledger tfoot tr:last-child { border-bottom: 3px double var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}

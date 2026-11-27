@@ -8,6 +8,7 @@ import "./styles/ledger.css";
 import "./styles/bond.css";
 import "./styles/fair.css";
 import "./styles/overview.css";
+import "./styles/theme.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
