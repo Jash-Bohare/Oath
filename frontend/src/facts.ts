@@ -9,7 +9,7 @@ export const FACTS = [
     source: "test/fork/F1_Identity.t.sol, F2_History.t.sol: predicted fees equal a real full-range position's fees",
   },
   {
-    value: "16,062 gas",
+    value: "16,184 gas",
     label: "Cost of a daily checkpoint",
     source: "test/fork/F4_Gas.t.sol: cold checkpoint on the real ETH/USDC pool",
   },
