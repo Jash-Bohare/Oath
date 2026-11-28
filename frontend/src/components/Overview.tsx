@@ -52,7 +52,6 @@ export function Hero({ runs }: { runs: Run[] }) {
           </p>
           <div className="cta">
             <a className="btn primary" href="#results">See the results ↓</a>
-            <a className="btn" href={REPO_URL} target="_blank" rel="noopener noreferrer">Read the code ↗</a>
           </div>
         </div>
         <Seal />
