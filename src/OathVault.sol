@@ -98,8 +98,9 @@ contract OathVault is ERC20, IUnlockCallback, ReentrancyGuardTransient, IOathVau
     int24 public positionUpper;
     /// @notice The current epoch's benchmark (MATH.md §6.1).
     IOathVault.Benchmark public benchmark;
-    /// @notice Results of the settled epochs, in order.
-    IOathVault.EpochResult[] public results;
+    /// @dev Results of the settled epochs, in order; read through `getResult(i)` and `epochCount()`. Internal: an
+    ///      auto-getter would return all 17 fields as separate values, which is too deep for `forge coverage`.
+    IOathVault.EpochResult[] internal results;
 
     /// @dev Called by `OathFactory`, which becomes `factory()`. The factory validates `params`, rejects a zero
     ///      curator and builds `key` with this pool's hook, so the vault does not re-check them.
