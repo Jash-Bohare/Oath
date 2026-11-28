@@ -204,14 +204,14 @@ Deposits and withdrawals are in-kind and price-free, so they cannot be manipulat
 
 ## 13. Evidence (Ethereum mainnet fork, real v4 `PoolManager`)
 
-Measured before the build on the real ETH/USDC v4 pool (currency0 native ETH, currency1 USDC, fee 500, tickSpacing 10, no hook; pool id `0x21c67e77068de97969ba93d4aab21826d33ca12bb9f565d8496e8fda8a82ca27`; `PoolManager` `0x000000000004444c5dc75cB358380D2e3dE08A90`). Forks pinned at B0 = 26,367,600 (Nov 8, 2026) and B1 = 26,418,000 (Nov 15, 2026). At B0: tick −199196, active liquidity 153,902,357,621,796,655, TVL $4,055,374.61. These tests are being ported to `test/fork/`, where they run against this repo's libraries.
+Measured before the build on the real ETH/USDC v4 pool (currency0 native ETH, currency1 USDC, fee 500, tickSpacing 10, no hook; pool id `0x21c67e77068de97969ba93d4aab21826d33ca12bb9f565d8496e8fda8a82ca27`; `PoolManager` `0x000000000004444c5dc75cB358380D2e3dE08A90`). Forks pinned at B0 = 26,367,600 (Nov 8, 2026) and B1 = 26,418,000 (Nov 15, 2026). At B0: tick −199196, active liquidity 153,902,357,621,796,655, TVL $4,055,374.61. These tests are ported to `test/fork/` (`F1_Identity`, `F2_History`, `F3_Replay`, `F4_Gas`), where they run against this repo's libraries.
 
 | Test | Result |
 | --- | --- |
 | **F1** full-range identity | A full-range position's fees and withdrawn amounts equal the closed form **to the wei** after 100 real-pool swaps: fees 24,028,771,676,984,960 wei ETH and 1,766,158 USDC units; amounts 13,289,530,942,672,613,789 wei and 136,681,124 units, each actual = predicted |
 | **F2** 7 days of history | Over Nov 8–15, Δ fee growth inside the full range equals Δ global fee growth **exactly**: ΔG0 = 5685705715728585446726598611346846337347, ΔG1 = 10323568296605520673412669325024 (X128). A 1-ETH-equivalent full-range position earned $1.43 in fees (6 bps) and trailed HODL by 0.42% while ETH fell from $2,236.09 to $1,816.43 |
 | **F3** 500 real swaps replayed | Under arbitrage-driven (price-anchored) flow, the hypothetical benchmark's fees equal a real full-range position's **to the wei** at 0.1% and 1% of TVL. Under fixed-size (amount-anchored) flow the benchmark understates fees; total-value error is 3.38 bps at 0.1% of TVL and **33.96 bps at 1%**, which sets the 35 bps band. A per-swap dilution correction would over-pay by 23% of fees at 1% of TVL under arbitrage flow, so it is not used |
-| **F4** gas | One benchmark checkpoint (two fee-growth reads): **16,062 gas** cold |
+| **F4** gas | One benchmark checkpoint (two fee-growth reads): **16,184 gas** cold with this repo's pinned v4-core (16,062 in the pre-build study) |
 
 ## 14. Reproduce
 
