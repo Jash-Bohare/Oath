@@ -424,13 +424,13 @@ POOL_MANAGER=0x00b036b58a818b1bc34d502d3fe730db729e62ac \
 
 **Unichain Sepolia** (chain id 1301), Uniswap v4 `PoolManager` [`0x00b036b58a818b1bc34d502d3fe730db729e62ac`](https://sepolia.uniscan.xyz/address/0x00b036b58a818b1bc34d502d3fe730db729e62ac):
 
-| Contract | Address |
+| Contract | Address (verified source) |
 | --- | --- |
-| `OathHook` | [`0x0826be5c6bA1966C7c3924819871634012EEeaA0`](https://sepolia.uniscan.xyz/address/0x0826be5c6bA1966C7c3924819871634012EEeaA0) |
-| `OathFactory` | [`0x2D848D5ED1424F1D830697242b31D6ddadf4052d`](https://sepolia.uniscan.xyz/address/0x2D848D5ED1424F1D830697242b31D6ddadf4052d) |
-| `OathVaultDeployer` (created by the factory) | [`0x8504D48aaB3E9847840081736BfED65Ec3567944`](https://sepolia.uniscan.xyz/address/0x8504D48aaB3E9847840081736BfED65Ec3567944) |
+| `OathHook` | [`0x0826be5c6bA1966C7c3924819871634012EEeaA0`](https://unichain-sepolia.blockscout.com/address/0x0826be5c6bA1966C7c3924819871634012EEeaA0?tab=contract) |
+| `OathFactory` | [`0x2D848D5ED1424F1D830697242b31D6ddadf4052d`](https://unichain-sepolia.blockscout.com/address/0x2D848D5ED1424F1D830697242b31D6ddadf4052d?tab=contract) |
+| `OathVaultDeployer` (created by the factory) | [`0x8504D48aaB3E9847840081736BfED65Ec3567944`](https://unichain-sepolia.blockscout.com/address/0x8504D48aaB3E9847840081736BfED65Ec3567944?tab=contract) |
 
-The hook's address ends in `…EAA0`: its low 14 bits are exactly its permission flags (`0x2AA0`), mined by [`script/Deploy.s.sol`](script/Deploy.s.sol). All three are source-verified on [Sourcify](https://sourcify.dev/) (chain 1301). Deployment record: [`broadcast/Deploy.s.sol/1301/`](broadcast/Deploy.s.sol/1301).
+The hook's address ends in `…EAA0`: its low 14 bits are exactly its permission flags (`0x2AA0`), mined by [`script/Deploy.s.sol`](script/Deploy.s.sol). All three are source-verified on [Sourcify](https://sourcify.dev/) and [Blockscout](https://unichain-sepolia.blockscout.com/) (chain 1301). Deployment record: [`broadcast/Deploy.s.sol/1301/`](broadcast/Deploy.s.sol/1301).
 
 **Results page:** [oath-bjm.pages.dev](https://oath-bjm.pages.dev/)
 
