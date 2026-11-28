@@ -9,7 +9,7 @@ import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
 import {IOathFactory} from "./interfaces/IOathFactory.sol";
 import {IOathHook} from "./interfaces/IOathHook.sol";
 import {IOathVault} from "./interfaces/IOathVault.sol";
-import {OathVault} from "./OathVault.sol";
+import {OathVaultDeployer} from "./OathVaultDeployer.sol";
 
 /// @title OathFactory
 /// @notice Creates an Oath pool and its single vault atomically: deploy the vault, register it with the hook,
@@ -29,14 +29,18 @@ contract OathFactory is IOathFactory {
 
     IPoolManager private immutable MANAGER;
     IOathHook private immutable HOOK;
+    /// @dev Deploys the vaults: holding the vault's creation code here would exceed the EIP-170 size limit.
+    OathVaultDeployer private immutable DEPLOYER;
 
     /// @param manager_ The Uniswap v4 PoolManager.
     /// @param hook_ The Oath hook, deployed with this factory's address (predicted before deployment).
-    /// @dev Reverts `HookFactoryMismatch()` unless `hook_.factory() == address(this)`.
+    /// @dev Reverts `HookFactoryMismatch()` unless `hook_.factory() == address(this)`. Deploys this factory's
+    ///      `OathVaultDeployer`.
     constructor(IPoolManager manager_, IOathHook hook_) {
         if (hook_.factory() != address(this)) revert HookFactoryMismatch();
         MANAGER = manager_;
         HOOK = hook_;
+        DEPLOYER = new OathVaultDeployer();
     }
 
     /// @inheritdoc IOathFactory
@@ -50,8 +54,13 @@ contract OathFactory is IOathFactory {
     }
 
     /// @inheritdoc IOathFactory
+    function vaultDeployer() external view returns (address) {
+        return address(DEPLOYER);
+    }
+
+    /// @inheritdoc IOathFactory
     // Slither: the start tick `initialize` returns is not needed, and the event follows the calls because the vault
-    // only exists after `new` (see the body).
+    // only exists after it is deployed (see the body).
     // slither-disable-next-line unused-return,reentrancy-events
     function createVault(
         Currency currency0,
@@ -69,14 +78,13 @@ contract OathFactory is IOathFactory {
         PoolKey memory key = PoolKey({
             currency0: currency0, currency1: currency1, fee: fee, tickSpacing: tickSpacing, hooks: IHooks(address(HOOK))
         });
-        OathVault newVault = new OathVault(MANAGER, HOOK, key, curator, params);
-        vault = address(newVault);
+        vault = DEPLOYER.deploy(MANAGER, HOOK, key, curator, params);
         HOOK.registerVault(key, vault, params.maxIntraBlockTicks);
         // forge-lint: disable-next-line(unused-return)
         MANAGER.initialize(key, sqrtPriceX96); // the returned start tick is not needed
-        newVault.initOpenWindow();
+        IOathVault(vault).initOpenWindow();
 
-        // After the calls because the vault's address only exists after `new`. They go to the hook, the
+        // After the calls because the vault's address only exists after it is deployed. They go to the hook, the
         // PoolManager and the new vault; the only foreign code is a token's `symbol()` in the vault's
         // constructor, and re-entering `createVault` from there either uses another key (harmless) or this
         // key (this call then reverts `AlreadyRegistered`).

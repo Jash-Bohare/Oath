@@ -14,6 +14,7 @@ import {IOathHook} from "../../src/interfaces/IOathHook.sol";
 import {IOathVault} from "../../src/interfaces/IOathVault.sol";
 import {OathFactory} from "../../src/OathFactory.sol";
 import {OathVault} from "../../src/OathVault.sol";
+import {OathVaultDeployer} from "../../src/OathVaultDeployer.sol";
 import {OathTestBase} from "../utils/OathTestBase.sol";
 
 /// @notice OathFactory on the real PoolManager with the real hook: atomic creation of pool + vault +
@@ -22,6 +23,7 @@ contract OathFactoryTest is OathTestBase {
     using StateLibrary for IPoolManager;
 
     int24 internal constant START_TICK = -199196; // MATH.md §9.1
+    uint256 internal constant EIP170_LIMIT = 24_576;
 
     IOathHook internal hook;
     OathFactory internal factory;
@@ -50,6 +52,31 @@ contract OathFactoryTest is OathTestBase {
         new OathFactory(manager, otherHook);
     }
 
+    /// @dev EIP-170: the factory, its vault deployer, the hook and a vault each fit the 24,576-byte runtime limit
+    ///      that real chains enforce (forge tests do not). Holding the vault's creation code in the factory itself
+    ///      would not fit.
+    function test_factory_codeSizesWithinEip170() public {
+        address v =
+            factory.createVault(currency0, currency1, POOL_FEE, TICK_SPACING, startPrice, curator, _defaultParams());
+        address deployer = _vaultDeployer();
+        assertGt(deployer.code.length, 0, "deployer deployed by the factory's constructor");
+        assertLe(address(factory).code.length, EIP170_LIMIT, "factory");
+        assertLe(deployer.code.length, EIP170_LIMIT, "vault deployer");
+        assertLe(address(hook).code.length, EIP170_LIMIT, "hook");
+        assertLe(v.code.length, EIP170_LIMIT, "vault");
+    }
+
+    /// @dev Only the factory may deploy vaults through its deployer.
+    function testFuzz_factory_vaultDeployerOnlyFactory(address caller) public {
+        vm.assume(caller != address(factory));
+        OathVaultDeployer deployer = OathVaultDeployer(_vaultDeployer());
+        PoolKey memory key_ = _oathKey(currency0, currency1);
+        IOathVault.VaultParams memory params = _defaultParams();
+        vm.prank(caller);
+        vm.expectRevert(IOathVault.OnlyFactory.selector);
+        deployer.deploy(manager, hook, key_, curator, params);
+    }
+
     // ---------------------------------------------------------------- atomic creation
 
     /// @dev One call deploys the vault, registers it with the hook, creates the pool at the given price with
@@ -58,7 +85,8 @@ contract OathFactoryTest is OathTestBase {
         vm.warp(1_700_000_000);
         PoolKey memory key_ = _oathKey(currency0, currency1);
         PoolId id = key_.toId();
-        address predictedVault = vm.computeCreateAddress(address(factory), vm.getNonce(address(factory)));
+        address deployer = _vaultDeployer();
+        address predictedVault = vm.computeCreateAddress(deployer, vm.getNonce(deployer));
 
         vm.expectEmit(true, true, true, true, address(factory));
         emit IOathFactory.VaultCreated(id, predictedVault, curator);
@@ -362,5 +390,10 @@ contract OathFactoryTest is OathTestBase {
     function _expectBad(IOathVault.VaultParams memory p, bytes4 err) internal {
         vm.expectRevert(err);
         factory.createVault(currency0, currency1, nextFee++, TICK_SPACING, startPrice, curator, p);
+    }
+
+    /// @dev The factory's `OathVaultDeployer`, created in the factory's constructor.
+    function _vaultDeployer() internal view returns (address) {
+        return factory.vaultDeployer();
     }
 }

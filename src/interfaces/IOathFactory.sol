@@ -48,6 +48,11 @@ interface IOathFactory {
     /// @return The hook.
     function hook() external view returns (IOathHook);
 
+    /// @notice The contract that deploys this factory's vaults (it holds the vault's creation code, which would put
+    ///         the factory over the EIP-170 size limit). Only this factory can call it.
+    /// @return The vault deployer.
+    function vaultDeployer() external view returns (address);
+
     /// @notice Creates the pool `(currency0, currency1, fee, tickSpacing, hook)` at `sqrtPriceX96` with a new
     ///         vault for `curator`, atomically. Anyone may call; one vault per pool key (the hook rejects a second
     ///         registration with `AlreadyRegistered()`).

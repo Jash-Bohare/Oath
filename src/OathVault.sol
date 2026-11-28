@@ -102,12 +102,14 @@ contract OathVault is ERC20, IUnlockCallback, ReentrancyGuardTransient, IOathVau
     ///      auto-getter would return all 17 fields as separate values, which is too deep for `forge coverage`.
     IOathVault.EpochResult[] internal results;
 
-    /// @dev Called by `OathFactory`, which becomes `factory()`. The factory validates `params`, rejects a zero
-    ///      curator and builds `key` with this pool's hook, so the vault does not re-check them.
+    /// @dev Deployed for `OathFactory` (through its `OathVaultDeployer`), which becomes `factory()`. The factory
+    ///      validates `params`, rejects a zero curator and builds `key` with this pool's hook, so the vault does
+    ///      not re-check them.
     /// @param manager_ The Uniswap v4 PoolManager.
     /// @param hook_ The pool's Oath hook.
     /// @param key_ The vault's pool key.
     /// @param curator_ The curator.
+    /// @param factory_ The factory: the only caller of `initOpenWindow`.
     /// @param params_ The vault's fixed parameters (MATH.md §12).
     constructor(
         IPoolManager manager_,
@@ -117,12 +119,15 @@ contract OathVault is ERC20, IUnlockCallback, ReentrancyGuardTransient, IOathVau
         // slither-disable-start missing-zero-check
         // forge-lint: disable-next-line(missing-zero-check)
         address curator_,
+        // Slither: the deployer passes its factory, set in the deployer's constructor.
+        // forge-lint: disable-next-line(missing-zero-check)
+        address factory_,
         // slither-disable-end missing-zero-check
         IOathVault.VaultParams memory params_
     ) ERC20(_shareName(key_), _shareSymbol(key_)) {
         MANAGER = manager_;
         HOOK = hook_;
-        FACTORY = msg.sender;
+        FACTORY = factory_;
         CURATOR = curator_;
 
         CURRENCY0 = key_.currency0;

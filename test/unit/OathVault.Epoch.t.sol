@@ -24,7 +24,7 @@ contract OathVaultEpochTest is OathHookTestBase {
     function setUp() public override {
         factory = address(this);
         super.setUp();
-        oathVault = new OathVault(manager, hook, key, curator, _defaultParams());
+        oathVault = new OathVault(manager, hook, key, curator, address(this), _defaultParams());
         vault = address(oathVault);
     }
 
@@ -52,7 +52,7 @@ contract OathVaultEpochTest is OathHookTestBase {
     /// @dev Native currency0 is named ETH.
     function test_vault_shareTokenNativeEth() public {
         PoolKey memory ethKey = _oathKey(CurrencyLibrary.ADDRESS_ZERO, currency1);
-        OathVault ethVault = new OathVault(manager, hook, ethKey, curator, _demoParams());
+        OathVault ethVault = new OathVault(manager, hook, ethKey, curator, address(this), _demoParams());
         assertEq(ethVault.name(), "Oath ETH/TEST");
         assertEq(ethVault.symbol(), "oath-ETH-TEST");
         assertEq(Currency.unwrap(ethVault.poolKey().currency0), address(0));
