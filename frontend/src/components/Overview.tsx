@@ -98,7 +98,6 @@ export function InsideHook({ bandBps, feePct }: { bandBps: number; feePct: numbe
         <div className="block" style={{ gap: "var(--s3)" }}>
           <span className="lbl">Hook callbacks</span>
           <table className="cb">
-            <colgroup><col style={{ width: "42%" }} /><col /></colgroup>
             <tbody>
               <tr><td className="l"><code>beforeInitialize</code></td><td className="l">Only the Oath factory can create an Oath pool, after registering its vault. Starts the TWAP accumulator.</td></tr>
               <tr><td className="l"><code>beforeSwap</code><br /><code>beforeDonate</code></td><td className="l">Observe only, never change the trade. Advance the TWAP and record any due epoch checkpoint and fee-growth snapshot before the price or fees move. No keeper needed.</td></tr>
