@@ -33,6 +33,8 @@ fail_on_revert = true
 # Fork tests (test/fork) pin their blocks through this endpoint; run them with
 # forge test --match-path "test/fork/*" --fork-url $ETH_RPC_URL
 mainnet = "${ETH_RPC_URL}"
+# Testnet deployment (script/Deploy.s.sol); the public endpoint works without a key.
+unichain_sepolia = "${UNICHAIN_SEPOLIA_RPC_URL}"
 
 [fmt]
 line_length = 120
