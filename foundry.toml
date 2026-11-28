@@ -43,3 +43,7 @@ line_length = 120
 # Lint production code; tests and the demo scripts (simulation-only fork tooling) intentionally use repeated
 # literals, loops, cheatcodes and ignored router returns.
 ignore = ["test/**/*.sol", "script/**/*.sol"]
+
+[etherscan]
+# Contract verification on Uniscan (Etherscan v2 API); key from ETHERSCAN_API_KEY in .env
+unichain_sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 1301 }
